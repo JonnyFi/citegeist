@@ -23,13 +23,13 @@
     "@citegeist/schema": "workspace:*",
     "@citegeist/webhooks": "workspace:*",
     "@orpc/server": "^1.17.3",
-    "ws": "^8.23.1",
+    "ws": "^8.23.2",
     "zod": "^4.0.0"
   },
   "devDependencies": {
-    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/client": "^2.5.0",
     "@orpc/client": "^1.17.3",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/ws": "^8.18.1",
     "typescript": "catalog:",
     "vitest": "catalog:"
