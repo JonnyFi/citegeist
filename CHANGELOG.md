@@ -11,6 +11,7 @@ All notable changes to citegeist are recorded here. The format follows [Keep a C
 
 ### Fixed
 
+- **BibTeX import.** A problem the BibTeX parser reports, such as an unknown TeX command, shows its text in the list of import problems. It read "[object Object]" before. The parser now runs as WebAssembly (bibtex-parser 14), which removes eleven JavaScript packages from the app.
 - **PDF export.** A PDF no longer needs a TeX distribution. The first PDF export asks whether citegeist may download Typst (about 14 MB, pinned release with a fixed checksum), and typesets A4 with 11 pt New York and margins of 2.5 cm. Errors of the export appear in the language of the app.
 
 ### Added

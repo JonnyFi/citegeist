@@ -475,7 +475,7 @@ Details are in [security-model.md](security-model.md). The facts that the code e
 | Watcher | @parcel/watcher |
 | Embeddings | Transformers.js |
 | Graph | sigma.js with graphology |
-| Citing | citation-js with CSL styles (APA, Chicago author-date, DGP are bundled), @retorquere/bibtex-parser |
+| Citing | citation-js with CSL styles (APA, Chicago author-date, DGP are bundled), @retorquere/bibtex-parser (WebAssembly build) |
 | Conversion | Python 3.12 with uv, Docling, GROBID, Apple Vision OCR (ocrmac), trafilatura |
 | Agent protocols | MCP TypeScript SDK v2, Agent Client Protocol SDK |
 | Monorepo | pnpm, Turborepo, Vitest, Playwright, Biome |
