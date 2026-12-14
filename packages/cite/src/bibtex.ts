@@ -1,5 +1,6 @@
 import type { Creator, ItemFrontmatter } from "@citegeist/schema";
-import { type Creator as BibCreator, parse } from "@retorquere/bibtex-parser/js";
+import { type Name as BibCreator, parse } from "@retorquere/bibtex-parser";
+import { ensureBibtexParser } from "./bibtex-wasm.js";
 import { formatDateValue, fullTitle, type ItemDraft, parseDateValue } from "./csl.js";
 
 export interface BibtexParseResult {
@@ -229,12 +230,13 @@ function creators(value: unknown): Creator[] | undefined {
 
 /** Reads BibTeX or BibLaTeX into item drafts. The entry key becomes `citekey`. */
 export function parseBibtex(input: string): BibtexParseResult {
+  ensureBibtexParser();
   const lib = parse(input, {
     english: NO_ENGLISH_LANGIDS,
     sentenceCase: { guess: false, subSentence: false, preserveQuoted: false },
     applyCrossRef: true,
   });
-  const errors = lib.errors.map((e) => String((e as { message?: string }).message ?? e));
+  const errors = lib.errors.map((e) => e.error);
   const items: ItemDraft[] = [];
   for (const entry of lib.entries) {
     const f = entry.fields as Fields;

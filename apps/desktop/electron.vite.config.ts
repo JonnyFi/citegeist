@@ -25,14 +25,22 @@ function buildCommit(): string {
 /**
  * @citegeist/cite reads its CSL styles and locales from `vendor/` next to its own module or one level
  * up (see vendorPath), because a shared chunk lands in out/main/chunks. The directory sits in out/main.
+ * The WebAssembly binary of the BibTeX parser goes there too (see bibtexWasmPath): the parser is
+ * bundled into the JavaScript, and its package is not in the node_modules of the app.
  */
 const copyCslVendor = {
   name: "copy-csl-vendor",
   closeBundle() {
+    const vendor = join(import.meta.dirname, "out/main/vendor");
+    cpSync(join(import.meta.dirname, "../../packages/cite/src/vendor"), vendor, {
+      recursive: true,
+    });
     cpSync(
-      join(import.meta.dirname, "../../packages/cite/src/vendor"),
-      join(import.meta.dirname, "out/main/vendor"),
-      { recursive: true },
+      join(
+        import.meta.dirname,
+        "../../packages/cite/node_modules/@retorquere/bibtex-parser/dist/bibtex_parser_bg.wasm",
+      ),
+      join(vendor, "bibtex_parser_bg.wasm"),
     );
   },
 };
